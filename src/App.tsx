@@ -1,35 +1,27 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
+import React from 'react'
 import './App.css'
+import { Routes, Route, Link } from 'react-router-dom'
+import Login from './pages/Login'
+import Home from './pages/Home'
+import Sample from './pages/Sample'
 
-function App() {
-  const [count, setCount] = useState(0)
-
+export default function App(): JSX.Element {
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
+    <div className="min-h-screen bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100">
+      <nav className="p-4 border-b bg-slate-50 dark:bg-slate-800">
+        <div className="container mx-auto flex gap-4">
+          <Link to="/" className="font-medium hover:underline">Home</Link>
+          <Link to="/sample" className="font-medium hover:underline">Sample</Link>
+        </div>
+      </nav>
+
+      <main>
+        <Routes>
+          <Route path="/" element={<Login />} />
+          <Route path="/home" element={<Home />} />
+          <Route path="/sample" element={<Sample />} />
+        </Routes>
+      </main>
+    </div>
   )
 }
-
-export default App
