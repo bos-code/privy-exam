@@ -1,8 +1,15 @@
 @import "tailwindcss";
 
 /* Small helpers for Login page visuals */
-.login-left-curve svg path { filter: drop-shadow(0 6px 30px rgba(0,0,0,0.15)); }
-.card-shadow { box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); }
+.login-left-curve svg path {
+  filter: drop-shadow(0 6px 30px rgba(0, 0, 0, 0.15));
+}
+.card-shadow {
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
 
 /* Ensure inputs and buttons inherit better font smoothing */
-input, button { -webkit-font-smoothing: antialiased; }
+input,
+button {
+  -webkit-font-smoothing: antialiased;
+}

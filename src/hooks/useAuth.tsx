@@ -1,20 +1,20 @@
-import { useEffect, useState } from 'react'
-import type { User } from 'firebase/auth'
-import { initFirebase } from '../lib/firebase'
-import { onAuthChange } from '../lib/auth'
+import { useEffect, useState } from "react";
+import type { User } from "firebase/auth";
+import { initFirebase } from "../lib/firebase";
+import { onAuthChange } from "../lib/auth";
 
 export function useAuth() {
-  const [user, setUser] = useState<User | null>(null)
-  const [loading, setLoading] = useState(true)
+  const [user, setUser] = useState<User | null>(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    initFirebase()
+    initFirebase();
     const unsubscribe = onAuthChange((u) => {
-      setUser(u)
-      setLoading(false)
-    })
-    return () => unsubscribe()
-  }, [])
+      setUser(u);
+      setLoading(false);
+    });
+    return () => unsubscribe();
+  }, []);
 
-  return { user, loading }
+  return { user, loading };
 }
